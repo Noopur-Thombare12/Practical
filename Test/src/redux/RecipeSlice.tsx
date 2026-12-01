@@ -1,0 +1,77 @@
+import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
+import type { Recipies } from './types';
+import { api } from '../api/api';
+
+type RecipeState = {
+  loader: boolean;
+  recipe: Recipies[];
+  error: string | null;
+};
+
+const initialState: RecipeState = {
+  loader: true,
+  recipe: [],
+  error: null,
+};
+
+export const fetchRecipe = createAsyncThunk<Recipies[], void, { rejectValue: string }>(
+  'recipes/fetchRecipes',
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await api.get('/recipes?limit=10&skip=0');
+      return response.data.recipes;
+    } catch {
+      return rejectWithValue('Could not load recipes');
+    }
+  },
+);
+
+export const DetailRecipe = createAsyncThunk<Recipies, number, { rejectValue: string }>(
+  'recipes/fetchRecipeDetail',
+  async (id, { rejectWithValue }) => {
+    try {
+      const response = await api.get(`/recipes/${id}`);
+      return response.data;
+    } catch {
+      return rejectWithValue('Could not load recipe');
+    }
+  },
+);
+
+const RecipeSlice = createSlice({
+  name: 'recipe',
+  initialState,
+  reducers: {},
+  extraReducers: builder => {
+    builder
+      .addCase(fetchRecipe.pending, state => {
+        state.loader = true;
+        state.error = null;
+      })
+      .addCase(fetchRecipe.fulfilled, (state, action) => {
+        state.loader = false;
+        state.recipe = action.payload;
+      })
+      .addCase(fetchRecipe.rejected, (state, action) => {
+        state.loader = false;
+        state.error = action.payload ?? 'Could not load recipes';
+      })
+
+      builder
+      .addCase(DetailRecipe.pending, state => {
+        state.loader = true;
+        state.error = null;
+      })
+      .addCase(DetailRecipe.fulfilled, (state, action) => {
+        const index = state.recipe.findIndex(item => item.id === action.payload.id);
+        if (index !== -1) {
+          state.recipe[index] = action.payload;
+        }
+      })
+      .addCase(DetailRecipe.rejected, (state, action) => {
+        state.error = action.payload ?? 'Could not load recipe';
+      });
+  },
+});
+
+export default RecipeSlice.reducer;
