@@ -20,14 +20,26 @@ const StackNavigation = () => {
     <Stack.Navigator>
       {isAuthenticated ? (
         <>
-          <Stack.Screen name="tabs" component={TabNavigation} options={{ headerShown: false }} />
-          <Stack.Screen name="recipeDetail" component={RecipeDetails} />
+          <Stack.Screen
+            name="tabs"
+            component={TabNavigation}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="recipeDetail"
+            component={RecipeDetails}
+            options={{ headerShown: false }}
+          />
         </>
       ) : (
-        <Stack.Screen name="login" component={LoginScreen} options={{ headerShown: false }} />
+        <Stack.Screen
+          name="login"
+          component={LoginScreen}
+          options={{ headerShown: false }}
+        />
       )}
     </Stack.Navigator>
-  ); 
+  );
 };
 
 export default StackNavigation;

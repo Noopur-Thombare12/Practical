@@ -1,16 +1,28 @@
 import React, { useState } from 'react';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import {
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 
 type InputProps = {
-  label: string;
+  label?: string;
   value: string;
   placeholder: string;
   onChangeText: (text: string) => void;
   isPassword?: boolean;
 };
 
-const AppInput = ({ label, value, placeholder, onChangeText, isPassword = false }: InputProps) => {
+const AppInput = ({
+  label,
+  value,
+  placeholder,
+  onChangeText,
+  isPassword = false,
+}: InputProps) => {
   const [hidden, setHidden] = useState(true);
 
   return (
@@ -28,7 +40,11 @@ const AppInput = ({ label, value, placeholder, onChangeText, isPassword = false 
         />
         {isPassword && (
           <TouchableOpacity onPress={() => setHidden(!hidden)}>
-            <Ionicons name={hidden ? 'eye-outline' : 'eye-off-outline'} size={20} color="#6f625b" />
+            <Ionicons
+              name={hidden ? 'eye-outline' : 'eye-off-outline'}
+              size={20}
+              color="#6f625b"
+            />
           </TouchableOpacity>
         )}
       </View>
