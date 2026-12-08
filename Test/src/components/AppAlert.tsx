@@ -8,6 +8,8 @@ type Props = {
   onClose: () => void;
   confirmText?: string;
   onConfirm?: () => void;
+  secondText?: string;
+  onSecond?: () => void;
 };
 
 const AppAlert = ({
@@ -17,6 +19,8 @@ const AppAlert = ({
   onClose,
   confirmText,
   onConfirm,
+  secondText,
+  onSecond,
 }: Props) => {
   return (
     <Modal visible={visible} transparent animationType="fade">
@@ -35,6 +39,11 @@ const AppAlert = ({
                 <Text style={styles.confirm}>{confirmText}</Text>
               </TouchableOpacity>
             )}
+            {onSecond && (
+              <TouchableOpacity onPress={onSecond}>
+                <Text style={styles.confirm}>{secondText}</Text>
+              </TouchableOpacity>
+            )}
           </View>
         </View>
       </View>
@@ -47,7 +56,7 @@ export default AppAlert;
 const styles = StyleSheet.create({
   overlay: {
     flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
+    backgroundColor: '#222222',
     justifyContent: 'center',
     alignItems: 'center',
   },

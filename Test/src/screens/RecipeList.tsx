@@ -4,12 +4,11 @@ import {
   FlatList,
   Image,
   TouchableOpacity,
-  ActivityIndicator,
   StyleSheet,
-  Button,
   Pressable,
 } from 'react-native';
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import NetInfo from '@react-native-community/netinfo';
+import React, { useEffect, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import { useAppDispatch, useAppSelector } from '../redux/hook';
 import { fetchRecipe, toggle } from '../redux/RecipeSlice';
@@ -23,6 +22,7 @@ const RecipeList = () => {
   const dispatch = useAppDispatch();
   const navigation = useNavigation<any>();
   const { recipe, loader, error } = useAppSelector(state => state.recipe);
+  const [isOffline, setIsOffline] = useState(false);
   const [search, setSearch] = useState('');
   const [tag, setTag] = useState('All');
   const filteredRecipes = recipe.filter(item => {
@@ -32,21 +32,34 @@ const RecipeList = () => {
     const matchesTag = tag === 'All' || item.tags.includes(tag);
     return matchesSearch && matchesTag;
   });
+
   useEffect(() => {
     dispatch(fetchRecipe());
   }, [dispatch]);
 
+  useEffect(() => {
+    const unsubscribe = NetInfo.addEventListener(state => {
+      setIsOffline(state.isConnected === false);
+    });
+    return unsubscribe;
+  }, []);
+
   if (loader) {
     return (
-      <LottieView
-        source={require('../assets/Loader.json')}
-        autoPlay
-        loop
-        style={styles.loader}
-      />
+      <View style={styles.row}>
+        <LottieView
+          source={require('../assets/Loader.json')}
+          autoPlay
+          loop
+          style={styles.loader}
+        />
+      </View>
     );
   }
 
+  if (isOffline) {
+    return <Text style={styles.text}>You are offline</Text>;
+  }
   if (error) {
     return <Text>{error}</Text>;
   }
@@ -63,6 +76,8 @@ const RecipeList = () => {
               value={search}
               placeholder="Search recipes"
               onChangeText={setSearch}
+              icon="search"
+              boxStyle={styles.searchBox}
             />
             <View style={styles.row}>
               {['All', 'Pizza', 'Pasta', 'Vegetarian'].map(t => (
@@ -153,7 +168,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
   },
   loader: {
-    width: 100,
-    height: 100,
+    width: 200,
+    height: 200,
+  },
+  searchbox: {
+    backgroundColor: '#fff3ee',
   },
 });

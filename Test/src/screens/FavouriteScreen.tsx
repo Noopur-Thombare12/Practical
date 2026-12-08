@@ -78,7 +78,7 @@ const styles = StyleSheet.create({
   heading: { fontSize: 30, fontWeight: 'bold' },
   empty: { textAlign: 'center', marginTop: 40, fontSize: 16 },
   outer: {
-    width: '88%',
+    width: '100%',
     flexDirection: 'row',
     justifyContent: 'space-between',
   },

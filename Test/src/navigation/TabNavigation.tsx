@@ -1,8 +1,8 @@
 import React from 'react';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@react-native-vector-icons/ionicons/static';
-import RecipeList from '../screens/RecipeList';
-import FavouriteScreen from '../screens/FavouriteScreen';
+import RecipeStack from './RecipeStack';
+import FavouriteStack from './FavouriteStack';
 import ProfileScreen from '../screens/ProfileScreen';
 
 export type TabParamList = {
@@ -49,7 +49,7 @@ const TabNavigation = () => {
     >
       <Tab.Screen
         name="recipe"
-        component={RecipeList}
+        component={RecipeStack}
         options={{
           title: 'Recipes',
           tabBarIcon: RecipeIcon,
@@ -58,7 +58,7 @@ const TabNavigation = () => {
       />
       <Tab.Screen
         name="favourite"
-        component={FavouriteScreen}
+        component={FavouriteStack}
         options={{
           title: 'Favourites',
           tabBarIcon: FavouriteIcon,

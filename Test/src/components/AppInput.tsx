@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import {
+  StyleProp,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
+  ViewStyle,
 } from 'react-native';
 import { Ionicons } from '@react-native-vector-icons/ionicons';
 
@@ -14,6 +16,8 @@ type InputProps = {
   placeholder: string;
   onChangeText: (text: string) => void;
   isPassword?: boolean;
+  icon?: string;
+  boxStyle?: StyleProp<ViewStyle>;
 };
 
 const AppInput = ({
@@ -22,14 +26,23 @@ const AppInput = ({
   placeholder,
   onChangeText,
   isPassword = false,
+  icon,
+  boxStyle,
 }: InputProps) => {
   const [hidden, setHidden] = useState(true);
 
   return (
     <View style={styles.container}>
       <Text style={styles.label}>{label}</Text>
-
-      <View style={styles.inputBox}>
+      <View style={[styles.inputBox, boxStyle]}>
+        {icon && (
+          <Ionicons
+            name={icon as any}
+            size={20}
+            color="#6f625b"
+            style={{ marginRight: 8 }}
+          />
+        )}
         <TextInput
           style={styles.input}
           value={value}

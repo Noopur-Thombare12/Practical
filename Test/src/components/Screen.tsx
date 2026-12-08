@@ -10,7 +10,7 @@ const useDynamicStyles = () => {
   return StyleSheet.create({
     container: {
       flex: 1,
-      backgroundColor: '#ece2e2',
+      backgroundColor: '#f9f5f5',
       padding: 10,
     },
   });
