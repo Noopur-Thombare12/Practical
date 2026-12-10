@@ -1,6 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 import { api } from '../api/api';
 import { User } from './types';
+import api_url from '../constant/api_url';
 
 type AuthState = {
   loader: boolean;
@@ -23,7 +24,7 @@ export const login = createAsyncThunk<
   { rejectValue: string }
 >('auth/login', async (params, { rejectWithValue }) => {
   try {
-    const response = await api.post('/auth/login', params);
+    const response = await api.post(api_url.LOGIN, params);
     return response.data;
   } catch {
     return rejectWithValue('Invalid username or password');

@@ -1,7 +1,8 @@
 import axios from 'axios';
+import api_url from '../constant/api_url';
 
 export const api = axios.create({
-  baseURL: 'https://dummyjson.com',
+  baseURL: api_url.BASE_URL,
   timeout: 10000,
 });
 api.interceptors.request.use(

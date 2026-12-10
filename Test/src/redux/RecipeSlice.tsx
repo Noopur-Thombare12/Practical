@@ -2,6 +2,8 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit';
 import type { Recipies } from './types';
 import { api } from '../api/api';
 
+import api_url from '../constant/api_url';
+
 type RecipeState = {
   loader: boolean;
   recipe: Recipies[];
@@ -20,7 +22,7 @@ export const fetchRecipe = createAsyncThunk<
   { rejectValue: string }
 >('recipes/fetchRecipes', async (_, { rejectWithValue }) => {
   try {
-    const response = await api.get('/recipes?limit=10&skip=0');
+    const response = await api.get(api_url.GET_RECIPES);
     return response.data.recipes;
   } catch {
     return rejectWithValue('Could not load recipes');
@@ -33,7 +35,8 @@ export const DetailRecipe = createAsyncThunk<
   { rejectValue: string }
 >('recipes/fetchRecipeDetail', async (id, { rejectWithValue }) => {
   try {
-    const response = await api.get(`/recipes/${id}`);
+    const response = await api.get(api_url.GETRECIPEDETAIL(id));
+    console.log('RESPONSE :', response);
     return response.data;
   } catch {
     return rejectWithValue('Could not load recipe');

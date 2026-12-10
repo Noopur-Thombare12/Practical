@@ -1,19 +1,13 @@
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  Pressable,
-  Image,
-} from 'react-native';
+import { View, Text, FlatList, Pressable, Image } from 'react-native';
 import React, { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from '../redux/hook';
-import { DetailRecipe, toggle } from '../redux/RecipeSlice';
+import { useAppDispatch, useAppSelector } from '../../redux/hook';
+import { DetailRecipe, toggle } from '../../redux/RecipeSlice';
 import { StackScreenProps } from '@react-navigation/stack';
-import { StackParamList } from '../navigation/StackNavigation';
+import { StackParamList } from '../../navigation/StackNavigation';
 import Ionicons from '@react-native-vector-icons/ionicons';
-import AppChip from '../components/AppChip';
-import Screen from '../components/Screen';
+import AppChip from '../../components/AppChip/AppChip';
+import Screen from '../../components/Screen/Screen';
+import styles from './style';
 
 type Props = StackScreenProps<StackParamList, 'recipeDetail'>;
 
@@ -114,28 +108,3 @@ const RecipeDetails = ({ route, navigation }: Props) => {
 };
 
 export default RecipeDetails;
-
-const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    backgroundColor: '#fff',
-    borderBottomWidth: 1,
-    borderBottomColor: '#eee',
-  },
-  content: { paddingBottom: 40 },
-  image: { height: 250, width: '100%', borderRadius: 15 },
-  headerTitle: { flex: 1, marginLeft: 12, fontSize: 16, fontWeight: '600' },
-  container: { flex: 1, padding: 10 },
-  heading: { margin: 10, fontSize: 26, fontWeight: 'bold' },
-  text: { marginLeft: 10, padding: 5 },
-  rating: { marginBottom: 10, marginLeft: 10 },
-  row: { flexDirection: 'row', justifyContent: 'space-around' },
-  rowLine: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-});

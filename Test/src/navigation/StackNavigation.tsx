@@ -1,7 +1,6 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 import LoginScreen from '../screens/LoginScreen';
-import RecipeDetails from '../screens/RecipeDetails';
 import TabNavigation from './TabNavigation';
 import { useAppSelector } from '../redux/hook';
 

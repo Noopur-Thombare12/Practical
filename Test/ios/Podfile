@@ -30,5 +30,15 @@ target 'Test' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # Raise old Pod deployment targets (e.g. 9.0/13.0 privacy bundles) to the
+    # minimum supported by the current Xcode / React Native.
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |build_config|
+        if build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.1
+          build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+        end
+      end
+    end
   end
 end

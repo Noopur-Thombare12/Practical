@@ -4,6 +4,7 @@ import { Ionicons } from '@react-native-vector-icons/ionicons/static';
 import RecipeStack from './RecipeStack';
 import FavouriteStack from './FavouriteStack';
 import ProfileScreen from '../screens/ProfileScreen';
+import { useAppSelector } from '../redux/hook';
 
 export type TabParamList = {
   recipe: undefined;
@@ -40,6 +41,9 @@ const ProfileIcon = ({ focused, color, size }: TabIconProps) => (
 const Tab = createBottomTabNavigator<TabParamList>();
 
 const TabNavigation = () => {
+  const favouriteCount = useAppSelector(
+    state => state.recipe.recipe.filter(item => item.isLiked).length,
+  );
   return (
     <Tab.Navigator
       screenOptions={{
@@ -63,6 +67,7 @@ const TabNavigation = () => {
           title: 'Favourites',
           tabBarIcon: FavouriteIcon,
           headerShown: false,
+          tabBarBadge: favouriteCount > 0 ? favouriteCount : undefined,
         }}
       />
       <Tab.Screen

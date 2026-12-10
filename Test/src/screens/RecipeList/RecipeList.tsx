@@ -10,13 +10,14 @@ import {
 import NetInfo from '@react-native-community/netinfo';
 import React, { useEffect, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
-import { useAppDispatch, useAppSelector } from '../redux/hook';
-import { fetchRecipe, toggle } from '../redux/RecipeSlice';
+import { useAppDispatch, useAppSelector } from '../../redux/hook';
+import { fetchRecipe, toggle } from '../../redux/RecipeSlice';
 import Ionicons from '@react-native-vector-icons/ionicons';
-import Screen from '../components/Screen';
-import AppButton from '../components/AppButton';
-import AppInput from '../components/AppInput';
+import Screen from '../../components/Screen/Screen';
+import AppButton from '../../components/AppButton/AppButton';
+import AppInput from '../../components/AppInput/AppInput';
 import LottieView from 'lottie-react-native';
+import styles from './style';
 
 const RecipeList = () => {
   const dispatch = useAppDispatch();
@@ -48,7 +49,7 @@ const RecipeList = () => {
     return (
       <View style={styles.row}>
         <LottieView
-          source={require('../assets/Loader.json')}
+          source={require('../../assets/Loader.json')}
           autoPlay
           loop
           style={styles.loader}
@@ -77,7 +78,7 @@ const RecipeList = () => {
               placeholder="Search recipes"
               onChangeText={setSearch}
               icon="search"
-              boxStyle={styles.searchBox}
+              boxStyle={styles.searchbox}
             />
             <View style={styles.row}>
               {['All', 'Pizza', 'Pasta', 'Vegetarian'].map(t => (
@@ -127,51 +128,3 @@ const RecipeList = () => {
 };
 
 export default RecipeList;
-
-const styles = StyleSheet.create({
-  text: {
-    fontSize: 30,
-    fontWeight: 'bold',
-    padding: 10,
-  },
-  outer: {
-    width: '88%',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  inner: {
-    marginLeft: 10,
-  },
-  innerText: {
-    paddingBottom: 25,
-  },
-  card: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'white',
-    padding: 10,
-    marginBottom: 15,
-    borderRadius: 8,
-  },
-  image: {
-    width: 85,
-    height: 85,
-    borderRadius: 8,
-  },
-  name: {
-    fontWeight: '700',
-    flex: 1,
-    fontSize: 18,
-  },
-  row: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-  },
-  loader: {
-    width: 200,
-    height: 200,
-  },
-  searchbox: {
-    backgroundColor: '#fff3ee',
-  },
-});

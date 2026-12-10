@@ -1,16 +1,13 @@
-import { View, Text } from 'react-native'
-import React from 'react'
-import { NavigationContainer, TabActions } from '@react-navigation/native'
-import TabNavigation from './TabNavigation'
-import StackNavigation from './StackNavigation'
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import StackNavigation from './StackNavigation';
 
 const RootNavigation = () => {
   return (
     <NavigationContainer>
-        <StackNavigation />
+      <StackNavigation />
     </NavigationContainer>
-        
-  )
-}
+  );
+};
 
-export default RootNavigation
+export default RootNavigation;
